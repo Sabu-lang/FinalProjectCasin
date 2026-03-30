@@ -22,6 +22,9 @@
         if (!player.Wallet.Withdraw(bet))
             return;
 
+        player.GamesPlayed++;
+        player.TotalWagered += bet;
+
         Console.WriteLine("1 Heads");
         Console.WriteLine("2 Tails");
 
@@ -44,14 +47,24 @@
             decimal win = bet * 2;
             player.Wallet.Deposit(win);
 
-            Console.WriteLine($"You won {win}");
+            player.GamesWon++;
+            player.TotalWon += win;
+
+            WriteColored($"You won {win}", ConsoleColor.Green);
         }
         else
         {
-            Console.WriteLine("You lost.");
+            WriteColored("You lost.", ConsoleColor.Red);
         }
 
         Console.WriteLine($"Balance: {player.Wallet.Balance}");
         Console.ReadLine();
+    }
+
+    private void WriteColored(string text, ConsoleColor color)
+    {
+        Console.ForegroundColor = color;
+        Console.WriteLine(text);
+        Console.ResetColor();
     }
 }

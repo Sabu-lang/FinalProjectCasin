@@ -2,7 +2,7 @@
 {
     Random rand = new Random();
 
-public void Play(Player player)
+    public void Play(Player player)
     {
         Console.Clear();
 
@@ -22,55 +22,49 @@ public void Play(Player player)
         if (!player.Wallet.Withdraw(bet))
             return;
 
+        player.GamesPlayed++;
+        player.TotalWagered += bet;
+
         decimal multiplier = 1.0m;
-        int level = 1;
 
         while (true)
         {
             Console.Clear();
 
-            Console.WriteLine("🐔 CHICKEN CROSS");
-            Console.WriteLine($"Level: {level}");
             Console.WriteLine($"Multiplier: x{multiplier}");
-
-            Console.WriteLine("\n1 Cross");
+            Console.WriteLine("1 Continue");
             Console.WriteLine("2 Cashout");
 
-            int choice;
-
-            while (true)
-            {
-                string input = Console.ReadLine();
-
-                if (int.TryParse(input, out choice) && (choice == 1 || choice == 2))
-                    break;
-
-                Console.WriteLine("Invalid option.");
-            }
+            int choice = int.Parse(Console.ReadLine());
 
             if (choice == 2)
             {
                 decimal win = bet * multiplier;
                 player.Wallet.Deposit(win);
 
-                Console.WriteLine($"\nYou cashed out {win}");
+                player.GamesWon++;
+                player.TotalWon += win;
+
+                WriteColored($"You cashed out {win}", ConsoleColor.Green);
                 Console.ReadLine();
                 return;
             }
 
-            int death = rand.Next(1, 5);
-
-            if (death == 1)
+            if (rand.Next(1, 5) == 1)
             {
-                Console.WriteLine("\n💀 Chicken died");
+                WriteColored("💀 You died!", ConsoleColor.Red);
                 Console.ReadLine();
                 return;
             }
 
             multiplier += 0.5m;
-            level++;
         }
     }
 
-
+    private void WriteColored(string text, ConsoleColor color)
+    {
+        Console.ForegroundColor = color;
+        Console.WriteLine(text);
+        Console.ResetColor();
+    }
 }

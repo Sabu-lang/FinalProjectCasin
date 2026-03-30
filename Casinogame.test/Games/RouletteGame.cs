@@ -2,11 +2,11 @@
 {
     Random rand = new Random();
 
-int[] redNumbers =
-{
-    1,3,5,7,9,12,14,16,18,
-    19,21,23,25,27,30,32,34,36
-};
+    int[] redNumbers =
+    {
+        1,3,5,7,9,12,14,16,18,
+        19,21,23,25,27,30,32,34,36
+    };
 
     public void Play(Player player)
     {
@@ -27,6 +27,9 @@ int[] redNumbers =
 
         if (!player.Wallet.Withdraw(bet))
             return;
+
+        player.GamesPlayed++;
+        player.TotalWagered += bet;
 
         Console.WriteLine("\nChoose bet type:");
         Console.WriteLine("1 Number (35x)");
@@ -142,11 +145,14 @@ int[] redNumbers =
         if (win)
         {
             player.Wallet.Deposit(payout);
-            Console.WriteLine($"\nYou win {payout}!");
+            player.GamesWon++;
+            player.TotalWon += payout;
+
+            WriteColored($"\nYou win {payout}!", ConsoleColor.Green);
         }
         else
         {
-            Console.WriteLine("\nYou lost.");
+            WriteColored("\nYou lost.", ConsoleColor.Red);
         }
 
         Console.WriteLine($"\nBalance: {player.Wallet.Balance}");
@@ -155,5 +161,10 @@ int[] redNumbers =
         Console.ReadLine();
     }
 
-
+    private void WriteColored(string text, ConsoleColor color)
+    {
+        Console.ForegroundColor = color;
+        Console.WriteLine(text);
+        Console.ResetColor();
+    }
 }

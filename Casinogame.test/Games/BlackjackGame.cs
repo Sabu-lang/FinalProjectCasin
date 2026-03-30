@@ -4,7 +4,7 @@
     {
         Console.Clear();
 
-    decimal bet;
+        decimal bet;
 
         while (true)
         {
@@ -19,6 +19,9 @@
 
         if (!player.Wallet.Withdraw(bet))
             return;
+
+        player.GamesPlayed++;
+        player.TotalWagered += bet;
 
         Deck deck = new Deck();
 
@@ -46,8 +49,10 @@
             decimal win = bet * 2.5m;
 
             player.Wallet.Deposit(win);
+            player.GamesWon++;
+            player.TotalWon += win;
 
-            Console.WriteLine($"\nYou win {win}");
+            WriteColored($"\nYou win {win}", ConsoleColor.Green);
             Console.ReadLine();
             return;
         }
@@ -105,7 +110,7 @@
                         Console.Write(c + " ");
 
                     Console.WriteLine($"\nTotal: {playerTotal}");
-                    Console.WriteLine("\nYou lose.");
+                    WriteColored("\nYou lose.", ConsoleColor.Red);
 
                     Console.ReadLine();
                     return;
@@ -154,8 +159,10 @@
         {
             decimal win = bet * 2;
             player.Wallet.Deposit(win);
+            player.GamesWon++;
+            player.TotalWon += win;
 
-            Console.WriteLine($"\nYou win {win}");
+            WriteColored($"\nYou win {win}", ConsoleColor.Green);
         }
         else if (dealerTotal == playerTotal)
         {
@@ -164,7 +171,7 @@
         }
         else
         {
-            Console.WriteLine("\nDealer wins");
+            WriteColored("\nDealer wins", ConsoleColor.Red);
         }
 
         Console.WriteLine($"\nBalance: {player.Wallet.Balance}");
@@ -187,4 +194,10 @@
         return total;
     }
 
+    private void WriteColored(string text, ConsoleColor color)
+    {
+        Console.ForegroundColor = color;
+        Console.WriteLine(text);
+        Console.ResetColor();
+    }
 }
